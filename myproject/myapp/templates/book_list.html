@@ -1,0 +1,29 @@
+
+{% extends 'base.html' %}
+{% load custom_filters %}
+
+{% block title %}
+    Book List
+{% endblock %}
+
+{% block content %}
+
+<h1>Book List</h1>
+
+{% for book in books %}
+
+    <h2>{{ book.title }}</h2>
+
+    <p>Author: {{ book.author }}</p>
+
+    <p>Price: {{ book.price }}</p>
+
+    <p>Description: {{ book.description|truncate_words:5 }}</p>
+
+{% empty %}
+
+    <p>No books available.</p>
+
+{% endfor %}
+
+{% endblock %}
