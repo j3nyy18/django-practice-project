@@ -26,7 +26,10 @@ SECRET_KEY = 'django-insecure-@icwt85o+y1jb^4ko1txyp0ubt83j1^m)kgutgd8!q+$c5ga$=
 DEBUG = True
 #DEBUG = FALSE
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    '127.0.0.1',
+    'localhost',
+]
 """
 ALLOWED_HOSTS = [
     '127.0.0.1',
@@ -37,7 +40,7 @@ ALLOWED_HOSTS = [
 """
 
 LOGIN_URL = '/accounts/login/'
-
+LOGIN_REDIRECT_URL = '/dashboard/'
 # Application definition
 
 INSTALLED_APPS = [
@@ -125,7 +128,7 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
 STATICFILES_DIRS = [
     BASE_DIR / 'static',
 ]

@@ -9,7 +9,7 @@ class StudentAdmin(admin.ModelAdmin):
 @admin.register(Course)
 class CourseAdmin(admin.ModelAdmin):
     list_display = ('id','course_name', 'duration')
-    search_fields = ('course_name')
+    search_fields = ('course_name',)
     
 
 

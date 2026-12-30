@@ -33,7 +33,38 @@ def student_calculation(request):
      mins=Student.objects.aggregate(Min('age'))
      return render(request,'calculation.html',{'cou':totals,'su':sums,'av':avgs,'mx':maxs,'mn':mins})
 
+def adult_students(request):
+
+    students = Student.objects.filter(age__gte=18)
+
+    return render(request, 'student_list.html', {
+        'students': students
+    })
+
+def filtered_students(request):
+
+    students = Student.objects.filter(
+        Q(age__gte=18) | Q(name__startswith='A')
+    )
+
+    return render(request, 'student_list.html', {
+        'students': students
+    })
+
+def student_average_age(request):
+    result = Student.objects.aggregate(average_age=Avg('age'))
+
+    return HttpResponse(f"Average Student Age: {result['average_age']}")
+
 #3
+def book_list_fbv(request):
+
+    books = Book.objects.all()
+
+    return render(request, 'book_list.html', {
+        'books': books, 'total_books': books.count()
+    })
+
 class BookListView(ListView):
     model = Book
     template_name = 'book_list.html'
