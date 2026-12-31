@@ -9,22 +9,45 @@
 {% block content %}
 
 <h1>Book List</h1>
+
+<div class="page-actions">
+    <a href="{% url 'book_create' %}" class="card-btn">+ Add Book</a>
+    <a href="{% url 'dashboard' %}" class="back-btn">Back to Dashboard</a>
+</div>
+
 <p>Total Books: {{ total_books }}</p>
 
-{% for book in books %}
+<div class="table-container">
 
-    <h2>{{ book.title }}</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Price</th>
+                <th>Description</th>
+            </tr>
+        </thead>
 
-    <p>Author: {{ book.author }}</p>
+        <tbody>
+            {% for book in books %}
+            <tr>
+                <td>{{ book.id }}</td>
+                <td>{{ book.title }}</td>
+                <td>{{ book.author }}</td>
+                <td>₹{{ book.price }}</td>
+                <td>{{ book.description|truncate_words:5 }}</td>
+            </tr>
 
-    <p>Price: {{ book.price }}</p>
+            {% empty %}
+            <tr>
+                <td colspan="5">No books available.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
 
-    <p>Description: {{ book.description|truncate_words:5 }}</p>
-
-{% empty %}
-
-    <p>No books available.</p>
-
-{% endfor %}
+</div>
 
 {% endblock %}

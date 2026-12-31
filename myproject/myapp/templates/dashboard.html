@@ -1,16 +1,49 @@
 
 {% extends 'base.html' %}
 
-{% block title %}
-    Dashboard
-{% endblock %}
+{% block title %}Dashboard | Django Manager{% endblock %}
 
 {% block content %}
 
-<h1>Welcome to Dashboard</h1>
+<div class="welcome-section">
+    <h1>Welcome to Dashboard</h1>
+    <p>Manage your students, courses and books from one place.</p>
+</div>
 
-<p>You are successfully logged in!</p>
+<div class="dashboard-grid">
 
-<p>This page is protected using Django's login_required decorator.</p>
+    <div class="dashboard-card">
+        <h2>Students</h2>
+        <p>View and manage student records.</p>
+        <a href="{% url 'student_list' %}" class="card-btn">
+            View Students
+        </a>
+    </div>
+
+    <div class="dashboard-card">
+        <h2>Books</h2>
+        <p>View and manage your book collection.</p>
+        <a href="{% url 'book_list' %}" class="card-btn">
+            View Books
+        </a>
+    </div>
+
+    <div class="dashboard-card">
+        <h2>Courses</h2>
+        <p>Manage courses and their details.</p>
+        <a href="{% url 'course_list' %}" class="card-btn">
+            View Courses
+        </a>
+    </div>
+
+    <div class="dashboard-card">
+        <h2>Reports</h2>
+        <p>View student statistics and calculations.</p>
+        <a href="{% url 'reports' %}" class="card-btn">
+            View Reports
+        </a>
+    </div>
+
+</div>
 
 {% endblock %}

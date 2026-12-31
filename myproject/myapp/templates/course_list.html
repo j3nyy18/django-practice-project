@@ -1,0 +1,49 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Courses{% endblock %}
+
+{% block content %}
+
+<div class="welcome-section">
+    <h1>Courses</h1>
+    <p>View and manage available courses.</p>
+</div>
+
+<div class="page-actions">
+    <a href="{% url 'course_create' %}" class="card-btn">
+        + Add Course
+    </a>
+
+    <a href="{% url 'dashboard' %}" class="back-btn">
+        Back to Dashboard
+    </a>
+</div>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Course Name</th>
+                <th>Duration</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for course in courses %}
+            <tr>
+                <td>{{ course.id }}</td>
+                <td>{{ course.course_name }}</td>
+                <td>{{ course.duration }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="3">No courses found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

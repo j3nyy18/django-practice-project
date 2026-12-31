@@ -1,19 +1,30 @@
+
 {% extends 'base.html' %}
 
 {% block title %}
-    Add Book
+    Add New Book
 {% endblock %}
 
 {% block content %}
 
-<h1>Add New Book</h1>
+<div class="form-container">
 
-<form method="POST">
-    {% csrf_token %}
+    <h1>Add New Book</h1>
+    <p>Enter the book details below.</p>
 
-    {{ form.as_p }}
+    <form method="POST">
+        {% csrf_token %}
 
-    <button type="submit">Save Book</button>
-</form>
+        {{ form.as_p }}
+
+        <button type="submit" class="card-btn">Save Book</button>
+
+        <a href="{% url 'book_list' %}" class="back-btn">
+            Cancel
+        </a>
+
+    </form>
+
+</div>
 
 {% endblock %}

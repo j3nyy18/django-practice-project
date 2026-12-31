@@ -1,30 +1,55 @@
 
 {% extends 'base.html' %}
 
-{% block title %}
-    Student List
-{% endblock %}
+{% block title %}Students{% endblock %}
 
 {% block content %}
 
-<h1>Student List</h1>
+<div class="welcome-section">
+    <h1>Students</h1>
+    <p>View and manage all registered students.</p>
+</div>
 
-{% for student in students %}
+<div class="page-actions">
+    <a href="{% url 'student_create' %}" class="card-btn">
+        + Add Student
+    </a>
 
-    {% if student.age >= 18 %}
+    <a href="{% url 'dashboard' %}" class="back-btn">
+        Back to Dashboard
+    </a>
+</div>
 
-        <p>{{ student.name }} - Adult</p>
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Email</th>
+                <th>Course</th>
+            </tr>
+        </thead>
 
-    {% else %}
-
-        <p>{{ student.name }} - Minor</p>
-
-    {% endif %}
-
-{% empty %}
-
-    <p>No students found.</p>
-
-{% endfor %}
+        <tbody>
+            {% if students %}
+                {% for student in students %}
+                <tr>
+                    <td>{{ student.id }}</td>
+                    <td>{{ student.name }}</td>
+                    <td>{{ student.age }}</td>
+                    <td>{{ student.email }}</td>
+                    <td>{{ student.course }}</td>
+                </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="5">No students found.</td>
+                </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
 
 {% endblock %}

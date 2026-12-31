@@ -7,14 +7,20 @@
 
 {% block content %}
 
-<h1>Login</h1>
+<div class="form-container">
 
-<form method="POST">
-    {% csrf_token %}
+    <h1>Welcome Back</h1>
+    <p>Please enter your credentials to access the dashboard.</p>
 
-    {{ form.as_p }}
+    <form method="POST">
+        {% csrf_token %}
 
-    <button type="submit">Login</button>
-</form>
+        {{ form.as_p }}
+
+        <button type="submit" class="card-btn">Login</button>
+
+    </form>
+
+</div>
 
 {% endblock %}

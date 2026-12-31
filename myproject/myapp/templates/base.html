@@ -2,26 +2,46 @@
 {% load static %}
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>{% block title %}My Website{% endblock %}</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Django Management System{% endblock %}</title>
 
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 
 <body>
 
-    <header>
-        <h1>My Django Website</h1>
-    </header>
+    <nav class="navbar">
+        <div class="brand">
+            Student Management
+        </div>
 
-    <main>
+        <div class="nav-links">
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'student_list' %}">Students</a>
+            <a href="{% url 'book_list' %}">Books</a>
+            <a href="{% url 'course_list' %}">Courses</a>
+            <a href="{% url 'reports' %}">Reports</a>
+
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="logout-btn">
+                    Logout
+                </button>
+            </form>
+        </div>
+    </nav>
+
+    <main class="main-content">
         {% block content %}
         {% endblock %}
     </main>
 
     <footer>
-        <p>Copyright 2026</p>
+        <p> Django Management System | Built with Django</p>
     </footer>
 
 </body>
